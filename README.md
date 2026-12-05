@@ -6,7 +6,7 @@ El estudio analiza la evolución del valor tasado de la vivienda y sus diferenci
 
 **Autoras:** Lucía Oliva Fernández y Eva Pérez García.  
 **Curso académico:** 2026-2027.  
-**Estado:** en desarrollo.
+**Estado:** análisis completado.
 
 ## 1. Objetivos
 
@@ -155,21 +155,33 @@ Se utiliza 2025 como último año completo para la comparación anual. Las serie
 
 Las rectas de regresión se representan dentro del intervalo de renta observado en cada año. Los resultados permiten estudiar la asociación entre ambas variables, sin establecer relaciones causales.
 
+### Relación entre población y vivienda
+
+Se comparó el crecimiento de la población con la variación del valor tasado de la vivienda por territorio. Este análisis permite observar si las provincias y ciudades autónomas que ganaron más población también tendieron a registrar mayores subidas del valor tasado.
+
+### Regresión lineal múltiple y análisis de grupos
+
+Para estudiar las diferencias territoriales en 2024, se compararon tres modelos de regresión lineal. Se incorporaron de forma progresiva la renta media por hogar, la variación de la población y el número de hipotecas por cada 1.000 habitantes. La variable analizada fue el valor tasado medio de la vivienda en euros por metro cuadrado.
+
+También se aplicaron dos métodos de agrupación, el método jerárquico de enlace promedio y *K-means*, para identificar territorios con perfiles similares de renta, valor tasado, crecimiento demográfico y actividad hipotecaria.
+
 ## 6. Principales resultados
 
-### Crecimiento del valor tasado
+### Evolución del valor tasado
 
-El valor tasado de la vivienda aumenta en los **52 territorios** entre 2020 y 2025. La variación media es del **24,45%**, con un mínimo del 5,09% y un máximo del 53,13%.
+Entre 2020 y 2025, el valor tasado medio de la vivienda aumentó en los 52 territorios analizados. La variación media territorial fue del 24,45 %, con un mínimo del 5,09 % y un máximo del 53,13 %. Málaga, Islas Baleares y Valencia registraron los mayores crecimientos. Palencia, Zamora y Ciudad Real registraron los menores.
 
-Los mayores crecimientos corresponden a Málaga, Islas Baleares y Valencia, mientras que los menores se registran en Palencia, Zamora y Ciudad Real.
+### Renta de los hogares y acceso a la vivienda
 
-### Renta media por hogar
+Entre 2020 y 2024, la renta media territorial por hogar pasó de 30.707,56 € a 37.939,33 €, un aumento del 23,55 %. En 49 de los 52 territorios, la renta media por hogar creció más que el valor tasado. Valencia, Málaga y Madrid fueron las excepciones. La correlación entre la renta y el valor tasado fue positiva en ambos años y pasó de 0,752 en 2020 a 0,819 en 2024.
 
-La renta media territorial pasa de **30.707,56€ en 2020** a **37.939,33€ en 2024**, un aumento del 23,55%. La dispersión relativa entre territorios se mantiene prácticamente estable.
+En esos mismos años, a escala nacional, el esfuerzo hipotecario teórico aumentó del 29,7 % al 34,8 % de la renta del hogar entre el cuarto trimestre de 2020 y el cuarto trimestre de 2024. Este dato aporta contexto a la comparación territorial. La vivienda podía representar una proporción menor de la renta media y, al mismo tiempo, financiar su compra podía exigir una parte mayor de los ingresos. [Observatorio de Vivienda y Suelo, boletín 56, tabla 6.6](https://publicaciones.transportes.gob.es/downloadcustom/sample/4096#page=51).
 
-### Relación entre renta y vivienda
+### Diferencias territoriales en 2024
 
-La correlación de Pearson pasa de **0,752 en 2020** a **0,819 en 2024**, lo que refleja una asociación positiva entre la renta media por hogar y el valor tasado de la vivienda. Esta relación no implica causalidad.
+En la regresión, la renta media por hogar presentó la asociación positiva más consistente con el valor tasado. La actividad hipotecaria también mostró una asociación positiva y estadísticamente significativa en el modelo completo. La variación de la población perdió significación al incorporar la actividad hipotecaria. El modelo completo dio cuenta del 72,9 % de la variabilidad territorial observada en el valor tasado medio de 2024.
+
+En el análisis con *K-means*, los territorios con mayor crecimiento demográfico y más hipotecas por habitante formaron un grupo distinto del que presentó las rentas y los valores tasados medios más altos. Este resultado ayuda a distinguir entre los territorios donde se concentra el crecimiento demográfico y la actividad hipotecaria y aquellos donde la vivienda alcanza un valor tasado más alto.
 
 ## 7. Herramientas utilizadas
 
@@ -280,21 +292,6 @@ Para comprobar la ejecución desde una sesión limpia,
 seleccionar **Session → Restart R** antes de ejecutar cada script.
 El segundo script debe poder funcionar por sí solo a partir
 de los CSV procesados, sin depender de objetos del primero.
-
-### Tipografía y sistema operativo
-
-La configuración gráfica está preparada para Windows y utiliza
-Times New Roman mediante:
-
-```r
-windowsFonts(TNR = windowsFont("Times New Roman"))
-```
-
-En otros sistemas operativos debe adaptarse la configuración
-de la fuente.
-
-La instalación de paquetes y la primera descarga de la cartografía
-pueden requerir conexión a internet.
 
 ### Si aparece un error
 
