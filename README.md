@@ -32,7 +32,7 @@ El trabajo tiene un enfoque descriptivo y exploratorio. Las asociaciones observa
 | Número e importe de hipotecas | Instituto Nacional de Estadística |
 | Población | Instituto Nacional de Estadística |
 | Renta neta media por hogar | Instituto Nacional de Estadística |
-| Renta de Navarra en 2020 | Instituto de Estadística de Navarra — Nastat |
+| Renta de Navarra en 2020 | Instituto de Estadística de Navarra - Nastat |
 | Tipos de interés | Banco de España |
 
 Fuentes principales:
