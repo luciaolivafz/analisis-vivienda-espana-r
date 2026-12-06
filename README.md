@@ -187,15 +187,18 @@ En el análisis con *K-means*, los territorios con mayor crecimiento demográfic
 
 El tratamiento y análisis se desarrolla en **R**, utilizando RStudio como entorno de trabajo.
 
-Paquetes empleados en el script de análisis:
+Paquetes utilizados en los scripts:
 
 - `readr`: importación de archivos.
-- `dplyr`: transformación, agrupación y unión de datos.
-- `tidyr`: organización y transformación de datos.
-- `stringr`: tratamiento de cadenas de texto.
+- `dplyr`, `tidyr` y `stringr`: transformación y organización de datos.
 - `ggplot2`: elaboración de gráficos.
-- `mapSpain`: obtención de cartografía provincial.
-- `sf`: tratamiento de información espacial.
+- `mapSpain` y `sf`: obtención y tratamiento de cartografía.
+- `psych`: análisis descriptivo y correlaciones.
+- `car`: diagnóstico de modelos mediante el cálculo del VIF.
+- `cluster`: análisis de conglomerados y coeficiente de silueta.
+- `factoextra`: representación del círculo de correlaciones del análisis de componentes principales.
+- `tidyverse`: conjunto de herramientas para manipular y analizar datos.
+- `readxl`: importación de archivos Excel.
 
 También se utilizan funciones de R base para estadísticos, diagramas de caja, histogramas, correlaciones y regresión lineal.
 
@@ -215,7 +218,10 @@ analisis-vivienda-espana-r-main/
 │   └── processed/
 ├── scripts/
 │   ├── 01_preparacion_datos.R
-│   └── 02_analisis_estadistico.R
+│   ├── 02_analisis_estadistico.R
+│   ├── 03_base_modelizacion.R
+│   ├── 04_modelos_regresion.R
+│   └── 05_clustering.R
 └── README.md
 ```
 
@@ -239,8 +245,8 @@ Ejecutar en la consola de RStudio:
 
 ```r
 install.packages(c(
-  "readr", "dplyr", "tidyr", "stringr",
-  "ggplot2", "mapSpain", "sf"
+  "tidyverse", "readxl", "psych", "car",
+  "cluster", "mapSpain", "sf", "factoextra"
 ))
 ```
 
@@ -269,6 +275,16 @@ en la pestaña **Plots** de RStudio.
 
 También pueden ejecutarse los scripts por bloques mediante
 **Run** o **Ctrl + Enter**, respetando el orden de las instrucciones.
+
+**A continuación: construcción de la base de modelización**
+
+Abrir `scripts/03_base_modelizacion.R` y pulsar **Source**.
+
+El script construye y guarda `data/processed/base_modelizacion.csv`.
+
+**Por último: regresión y análisis de conglomerados**
+
+Ejecutar `scripts/04_modelos_regresion.R` y `scripts/05_clustering.R`, en cualquier orden, después de generar la base de modelización.
 
 ### 8.5. Comprobar los resultados
 
